@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elite Customs</title>
+<meta name="claude:search" content="A dark, elegant website for Elite Customs, a car customization shop. Visitors pick the Ambient Lighting service, then tap zones in a roof-off car cabin (dashboard, both front door panels, rear) to light them with glowing rainbow strips. A live quote builds as they choose and can be turned into a copyable quote card. Like a car configurator or build-and-price tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet luxury; few words, lots of dark air
+   IDEA: a car cabin at night; the page lights up the way the interior does
+   PICTURE: driver's-eye dash at night (home); roof-off cabin lit zone by zone (configurator)
+   COLOUR & TYPE: near-black, graphite, warm white; the rainbow strip is the only colour. Michroma + Manrope
+   LAYOUT: stacked hero > services > how it works; configurator = cabin left, quote right */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#08080a;--p1:#111114;--p2:#18181c;--line:rgba(255,255,255,.09);--ink:#f2f0ec;--mute:#a3a3ab;--rb:linear-gradient(90deg,#ff2d55,#ff9500,#ffd60a,#34c759,#0a84ff,#bf5af2,#ff2d55)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Michroma,Manrope,sans-serif;font-weight:400;line-height:1.12;text-wrap:balance;margin:0}
+.band{padding:clamp(48px,6vw,96px) max(5vw,18px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px/1 Manrope,sans-serif;text-decoration:none;cursor:pointer;border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--ink);transition:background .2s,border-color .2s;white-space:nowrap}
+.btn:hover{border-color:rgba(255,255,255,.5)}.btn.pri{background:var(--ink);color:#0a0a0b;border-color:var(--ink)}.btn.pri:hover{background:#fff}.btn:disabled{opacity:.35;cursor:not-allowed}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}.mute{color:var(--mute)}
+@keyframes flow{to{background-position:200% 0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,18px);background:rgba(8,8,10,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;gap:12px;font:15px/1 Michroma,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap;min-height:44px}
+.logo i{width:22px;height:3px;border-radius:2px;background:var(--rb) 0 0/200% 100%;animation:flow 4s linear infinite;box-shadow:0 0 10px rgba(255,120,180,.5)}
+.nav nav{display:flex;align-items:center;gap:4px}
+.nav nav a:not(.btn){color:var(--mute);text-decoration:none;padding:12px;font-weight:500}
+.nav nav a:not(.btn):hover,.nav nav a[aria-current]{color:var(--ink)}
+.nav .btn{min-height:44px;padding:0 18px}
+@media(max-width:640px){.nav nav a:not(.btn){display:none}}
+</style>
+<header class="nav">
+  <a class="logo" href="#top"><i></i>Elite Customs</a>
+  <nav><a href="#services">Services</a><a href="#how">How it works</a><a class="btn pri" href="#ambient-lighting">Get a quote</a></nav>
+</header>
+
+<main id="home-view">
+<style>
+.hero{padding:clamp(48px,7vw,104px) max(5vw,18px) 0;text-align:center}
+.hero h1{font-size:clamp(30px,7.2vw,92px)}
+.hero p{max-width:32em;margin:20px auto 0;font-size:clamp(16px,1.6vw,19px);color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.scene{position:relative;height:clamp(250px,40vw,500px);margin-top:clamp(32px,4vw,60px)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<section class="hero" id="top">
+  <h1>Elite Customs</h1>
+  <p>Custom car interiors and ambient lighting. Choose where the light goes and see your price before you book.</p>
+  <div class="cta"><a class="btn pri" href="#ambient-lighting">Design your ambient lighting</a><a class="btn" href="#services">See services</a></div>
+</section>
+<div class="scene" aria-hidden="true">
+  <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08080a"/><stop offset=".72" stop-color="#121625"/><stop offset="1" stop-color="#1b1f2e"/></linearGradient>
+      <linearGradient id="hdash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1c21"/><stop offset=".6" stop-color="#0d0d10"/><stop offset="1" stop-color="#08080a"/></linearGradient>
+      <linearGradient id="hrb" x1="0" y1="0" x2="1" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#ff2d55"/><stop offset=".17" stop-color="#ff9500"/><stop offset=".33" stop-color="#ffd60a"/><stop offset=".5" stop-color="#34c759"/><stop offset=".67" stop-color="#0a84ff"/><stop offset=".83" stop-color="#bf5af2"/><stop offset="1" stop-color="#ff2d55"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1 0" dur="7s" repeatCount="indefinite"/></linearGradient>
+      <filter id="hglow" filterUnits="userSpaceOnUse" x="0" y="0" width="1200" height="460"><feGaussianBlur stdDeviation="7"/></filter>
+      <filter id="hsoft" filterUnits="userSpaceOnUse" x="0" y="0" width="1200" height="460"><feGaussianBlur stdDeviation="26"/></filter>
+      <filter id="bk" filterUnits="userSpaceOnUse" x="0" y="0" width="1200" height="460"><feGaussianBlur stdDeviation="5"/></filter>
+    </defs>
+    <rect width="1200" height="460" fill="url(#hsky)"/>
+    <ellipse cx="600" cy="290" rx="560" ry="46" fill="#2b3150" opacity=".45" filter="url(#hsoft)"/>
+    <g filter="url(#bk)">
+      <circle cx="270" cy="252" r="10" fill="#ffd49a" opacity=".55"/><circle cx="335" cy="264" r="7" fill="#ff6a5c" opacity=".5"/><circle cx="410" cy="240" r="12" fill="#ffe2b8" opacity=".35"/><circle cx="470" cy="268" r="6" fill="#8fb8ff" opacity=".5"/><circle cx="560" cy="236" r="9" fill="#ffd49a" opacity=".4"/><circle cx="640" cy="258" r="14" fill="#ff6a5c" opacity=".3"/><circle cx="720" cy="244" r="8" fill="#fff" opacity=".35"/><circle cx="790" cy="266" r="11" fill="#8fb8ff" opacity=".35"/><circle cx="862" cy="238" r="7" fill="#ffd49a" opacity=".5"/><circle cx="930" cy="262" r="10" fill="#ff6a5c" opacity=".4"/><circle cx="380" cy="206" r="5" fill="#fff" opacity=".3"/><circle cx="690" cy="210" r="6" fill="#ffd49a" opacity=".3"/><circle cx="520" cy="220" r="4" fill="#fff" opacity=".3"/><circle cx="822" cy="214" r="5" fill="#8fb8ff" opacity=".3"/>
+    </g>
+    <path d="M0,0H1200V34C900,60 300,60 0,34Z" fill="#050506"/>
+    <path d="M0,0H232L72,300H0Z" fill="#050506"/><path d="M1200,0H968L1128,300H1200Z" fill="#050506"/>
+    <path d="M232,0L72,300M968,0L1128,300" stroke="rgba(255,255,255,.06)" stroke-width="2"/>
+    <path d="M600,44V62" stroke="#0b0b0d" stroke-width="10"/><rect x="526" y="58" width="148" height="34" rx="14" fill="#0b0b0d" stroke="rgba(255,255,255,.08)"/>
+    <path d="M0,292C260,250 940,250 1200,292V460H0Z" fill="url(#hdash)"/>
+    <path d="M0,292C260,250 940,250 1200,292" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1.5"/>
+    <path d="M0,362C300,326 900,326 1200,362" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1.5"/>
+    <path d="M30,330C300,292 900,292 1170,330" fill="none" stroke="url(#hrb)" stroke-width="44" opacity=".45" filter="url(#hsoft)"/>
+    <path d="M30,330C300,292 900,292 1170,330" fill="none" stroke="url(#hrb)" stroke-width="12" opacity=".9" filter="url(#hglow)"/>
+    <path d="M30,330C300,292 900,292 1170,330" fill="none" stroke="url(#hrb)" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M30,330C300,292 900,292 1170,330" fill="none" stroke="#fff" stroke-width="1.2" opacity=".55"/>
+    <rect x="430" y="334" width="70" height="22" rx="8" fill="#0a0a0c"/><rect x="700" y="334" width="70" height="22" rx="8" fill="#0a0a0c"/>
+    <rect x="520" y="322" width="160" height="78" rx="10" fill="#0a0c11" stroke="rgba(255,255,255,.12)"/>
+    <path d="M540,344H612M540,358H592M540,372H604" stroke="rgba(255,255,255,.16)" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="648" cy="360" r="15" fill="none" stroke="url(#hrb)" stroke-width="3"/>
+    <path d="M760,414C900,404 1040,410 1150,426" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1.5"/>
+    <rect x="262" y="388" width="136" height="40" rx="12" fill="#0a0c11" stroke="rgba(255,255,255,.08)"/>
+    <circle cx="330" cy="545" r="190" fill="none" stroke="#111114" stroke-width="34"/>
+    <circle cx="330" cy="545" r="173" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="2"/>
+    <path d="M152,505L280,528M508,505L380,528" stroke="#111114" stroke-width="30" stroke-linecap="round"/>
+    <circle cx="330" cy="545" r="60" fill="#0d0d10" stroke="rgba(255,255,255,.05)"/>
+  </svg>
+</div>
+
+<style>
+.sec-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:30px}
+.sec-h h2{font-size:clamp(24px,3.2vw,38px)}.sec-h p{margin:0;max-width:30em}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{display:flex;flex-direction:column;background:var(--p1);border:1px solid var(--line);border-radius:24px;overflow:hidden;color:inherit;text-decoration:none;transition:border-color .25s}
+a.card:hover{border-color:rgba(255,255,255,.32)}
+.card .pic{position:relative;height:210px;background:radial-gradient(ellipse at 50% 85%,#1e1e26,#0c0c0f 70%)}
+.card .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.card .body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card h3{font-size:22px}.card p{margin:0;color:var(--mute)}
+.card .foot{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.card .foot b{font-weight:600}
+.card.soon{border-style:dashed;background:transparent}
+.card.soon .pic{display:grid;place-items:center;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.03) 14px 15px)}
+.pill{padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:var(--mute);font-weight:600;font-size:14px}
+</style>
+<section class="band" id="services"><div class="wrap">
+  <div class="sec-h"><h2>Services</h2><p class="mute">Pick a service to start building your custom.</p></div>
+  <div class="cards">
+    <a class="card" href="#ambient-lighting">
+      <div class="pic" aria-hidden="true">
+        <svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="crb" x1="0" y1="0" x2="1" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#ff2d55"/><stop offset=".17" stop-color="#ff9500"/><stop offset=".33" stop-color="#ffd60a"/><stop offset=".5" stop-color="#34c759"/><stop offset=".67" stop-color="#0a84ff"/><stop offset=".83" stop-color="#bf5af2"/><stop offset="1" stop-color="#ff2d55"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1 0" dur="6s" repeatCount="indefinite"/></linearGradient>
+            <filter id="cglow" filterUnits="userSpaceOnUse" x="-20" y="0" width="440" height="210"><feGaussianBlur stdDeviation="6"/></filter>
+            <filter id="csoft" filterUnits="userSpaceOnUse" x="-20" y="0" width="440" height="210"><feGaussianBlur stdDeviation="18"/></filter>
+          </defs>
+          <path d="M-20,210C50,128 180,96 420,100V210Z" fill="#141418"/>
+          <path d="M-20,210C50,128 180,96 420,100" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="1.5"/>
+          <path d="M0,196C70,138 200,112 420,116" fill="none" stroke="url(#crb)" stroke-width="30" opacity=".4" filter="url(#csoft)"/>
+          <path d="M0,196C70,138 200,112 420,116" fill="none" stroke="url(#crb)" stroke-width="9" opacity=".9" filter="url(#cglow)"/>
+          <path d="M0,196C70,138 200,112 420,116" fill="none" stroke="url(#crb)" stroke-width="3.5"/>
+          <path d="M240,168C276,156 318,152 352,154" fill="none" stroke="#26262d" stroke-width="12" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="body">
+        <h3>Ambient lighting</h3>
+        <p>Light the dashboard, front door panels and rear cabin. Tap each zone on a live cabin view and your quote builds as you go.</p>
+        <div class="foot"><span class="mute">From <b id="from">$120</b> per zone</span><span class="btn pri">Design your lighting</span></div>
+      </div>
+    </a>
+    <div class="card soon">
+      <div class="pic"><span class="pill">Coming soon</span></div>
+      <div class="body">
+        <h3>More customs</h3>
+        <p>Our next service is on its way. Check back soon.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{padding:26px;border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;gap:12px}
+.steps svg{width:46px;height:46px;padding:11px;border:1px solid var(--line);border-radius:50%;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.steps h3{font-size:17px}.steps p{margin:0;color:var(--mute)}
+</style>
+<section class="band" id="how" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><h2>How quoting works</h2></div>
+  <ol class="steps">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg><h3>Pick your zones</h3><p>Tap the dashboard, either front door panel or the rear cabin. Tap again to remove it.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c5-7 13-7 18 0"/><path d="M6 20c4-4 8-4 12 0"/></svg><h3>See it lit</h3><p>Every zone you choose lights up with a flowing rainbow strip, right where it will be installed.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><h3>Get your quote</h3><p>Your price updates with every tap. Add your name and vehicle for a quote you can copy and bring in.</p></li>
+  </ol>
+</div></section>
+</main>
+
+<style>
+.band.view{padding-top:clamp(20px,3vw,40px)}
+.cfg-top{display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.back{color:var(--mute);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:8px;min-height:44px;width:max-content}
+.back:hover{color:var(--ink)}
+.cfg-top h1{font-size:clamp(26px,3.8vw,46px)}.cfg-top p{margin:0;max-width:36em}
+.cfg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:start}
+@media(max-width:920px){.cfg{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;border:1px solid var(--line);border-radius:28px;background:radial-gradient(ellipse 70% 60% at 50% 48%,#1c1c23,#0b0b0d 75%);padding:clamp(12px,2vw,28px);overflow:hidden}
+.tilt{transform:perspective(1600px) rotateX(14deg);transform-origin:50% 75%}
+.car{display:block;width:100%;height:clamp(460px,calc(100vh - 310px),700px)}
+@media(max-width:920px){.car{height:auto;aspect-ratio:545/760;max-height:78vh}}
+.zone{cursor:pointer;outline:none}
+.zone path{fill:none}.zone path:not(.hit){pointer-events:none}
+.hit{stroke:transparent;stroke-width:36;pointer-events:stroke}
+.idle{stroke:rgba(255,255,255,.4);stroke-width:2.5;stroke-dasharray:3 7;stroke-linecap:round;transition:opacity .3s,stroke .2s}
+.halo{stroke-width:34;opacity:0;transition:opacity .7s}
+.glow{stroke-width:10;opacity:0;transition:opacity .5s}
+.core,.shine{stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s cubic-bezier(.6,0,.2,1)}
+.core{stroke-width:4.5}.shine{stroke:#fff;stroke-width:1.2;opacity:.55}
+.mark{transition:opacity .3s}.mark circle{fill:rgba(10,10,12,.88);stroke:rgba(255,255,255,.75);stroke-width:1.5}.mark path{stroke:#fff;stroke-width:2;stroke-linecap:round}
+.lbl{font:600 18px Manrope,system-ui,sans-serif;fill:#9c9ca5;transition:fill .3s}
+.zone:hover .idle,.zone:focus-visible .idle{stroke:#fff}
+.zone:focus-visible .mark circle{stroke:#fff;stroke-width:3.5}
+.zone:hover .lbl,.zone:focus-visible .lbl,.zone.on .lbl{fill:#fff}
+.zone.on .halo{opacity:.5}.zone.on .glow{opacity:.95}.zone.on .core,.zone.on .shine{stroke-dashoffset:0}
+.zone.on .idle,.zone.on .mark{opacity:0}
+@media(max-width:560px){.lbl{display:none}}
+.sfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-top:10px;font-size:14px}
+.readout{display:none;align-items:baseline;gap:12px;white-space:nowrap}
+.readout strong{font:400 22px/1 Michroma,sans-serif}
+@media(max-width:920px){.readout{display:flex}}
+</style>
+<section class="band view" id="ambient-lighting" hidden><div class="wrap">
+  <div class="cfg-top">
+    <a class="back" href="#services">&larr; All services</a>
+    <h1>Design your ambient lighting</h1>
+    <p class="mute">Tap a zone in the cabin to light it. Your quote updates as you go.</p>
+  </div>
+  <div class="cfg">
+    <div class="stage">
+      <div class="tilt">
+        <svg class="car" viewBox="-60 0 545 760" role="group" aria-label="Car interior with the roof removed. Select lighting zones.">
+          <defs>
+            <linearGradient id="paint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b1b20"/><stop offset=".5" stop-color="#35353d"/><stop offset="1" stop-color="#1b1b20"/></linearGradient>
+            <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3548"/><stop offset="1" stop-color="#10141c"/></linearGradient>
+            <radialGradient id="floor" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#1c1c21"/><stop offset="1" stop-color="#0b0b0d"/></radialGradient>
+            <linearGradient id="seat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c33"/><stop offset="1" stop-color="#18181c"/></linearGradient>
+            <linearGradient id="rbH" x1="0" y1="0" x2="1" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#ff2d55"/><stop offset=".17" stop-color="#ff9500"/><stop offset=".33" stop-color="#ffd60a"/><stop offset=".5" stop-color="#34c759"/><stop offset=".67" stop-color="#0a84ff"/><stop offset=".83" stop-color="#bf5af2"/><stop offset="1" stop-color="#ff2d55"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1 0" dur="5s" repeatCount="indefinite"/></linearGradient>
+            <linearGradient id="rbV" x1="0" y1="0" x2="0" y2="1" spreadMethod="repeat"><stop offset="0" stop-color="#ff2d55"/><stop offset=".17" stop-color="#ff9500"/><stop offset=".33" stop-color="#ffd60a"/><stop offset=".5" stop-color="#34c759"/><stop offset=".67" stop-color="#0a84ff"/><stop offset=".83" stop-color="#bf5af2"/><stop offset="1" stop-color="#ff2d55"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="0 1" dur="5s" repeatCount="indefinite"/></linearGradient>
+            <filter id="glow" filterUnits="userSpaceOnUse" x="-60" y="0" width="545" height="760"><feGaussianBlur stdDeviation="4"/></filter>
+            <filter id="soft" filterUnits="userSpaceOnUse" x="-60" y="0" width="545" height="760"><feGaussianBlur stdDeviation="13"/></filter>
+            <filter id="shadow" filterUnits="userSpaceOnUse" x="-60" y="0" width="545" height="760"><feGaussianBlur stdDeviation="18"/></filter>
+            <clipPath id="cab"><path d="M72,226H328V642H72Z"/></clipPath>
+          </defs>
+          <ellipse cx="200" cy="392" rx="182" ry="372" fill="#000" opacity=".7" filter="url(#shadow)"/>
+          <g fill="#08080a" stroke="#2a2a30" stroke-width="1.5"><rect x="36" y="118" width="24" height="86" rx="9"/><rect x="340" y="118" width="24" height="86" rx="9"/><rect x="36" y="568" width="24" height="86" rx="9"/><rect x="340" y="568" width="24" height="86" rx="9"/></g>
+          <g fill="url(#paint)" stroke="rgba(255,255,255,.14)" stroke-width="1.5"><rect x="20" y="228" width="36" height="17" rx="8"/><rect x="344" y="228" width="36" height="17" rx="8"/></g>
+          <path d="M200,16C286,16 334,36 342,104L350,300C355,430 355,560 347,664C341,722 300,744 200,744C100,744 59,722 53,664C45,560 45,430 50,300L58,104C66,36 114,16 200,16Z" fill="url(#paint)" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/>
+          <path d="M156,40C164,100 168,150 170,184M244,40C236,100 232,150 230,184M70,690C140,704 260,704 330,690" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1.5"/>
+          <path d="M86,70C108,46 146,34 178,31M314,70C292,46 254,34 222,31" fill="none" stroke="#e9f0ff" stroke-width="3.5" stroke-linecap="round" opacity=".75"/>
+          <path d="M78,708C110,728 150,736 182,738M322,708C290,728 250,736 218,738" fill="none" stroke="#ff3347" stroke-width="3.5" stroke-linecap="round" opacity=".85"/>
+          <path d="M84,196C150,180 250,180 316,196L324,238C250,226 150,226 76,238Z" fill="url(#glass)"/>
+          <path d="M118,192L168,184L150,230L102,236Z" fill="#fff" opacity=".05"/>
+          <path d="M76,238C150,226 250,226 324,238L326,610C326,630 314,640 296,640H104C86,640 74,630 74,610Z" fill="url(#floor)" stroke="rgba(0,0,0,.6)" stroke-width="2"/>
+          <path d="M49,244H74M326,244H351M47,442H74M326,442H353M50,628H76M324,628H350" stroke="rgba(0,0,0,.55)" stroke-width="2"/>
+          <g fill="#1d1d22" stroke="rgba(255,255,255,.05)"><rect x="74" y="248" width="16" height="188" rx="5"/><rect x="74" y="448" width="16" height="166" rx="5"/><rect x="310" y="248" width="16" height="188" rx="5"/><rect x="310" y="448" width="16" height="166" rx="5"/></g>
+          <path d="M76,238C150,226 250,226 324,238L324,272C250,294 150,294 76,272Z" fill="#17171b" stroke="rgba(255,255,255,.09)"/>
+          <rect x="178" y="240" width="44" height="18" rx="3" fill="#0a0c11" stroke="rgba(255,255,255,.18)"/>
+          <rect x="134" y="280" width="12" height="12" fill="#101013"/>
+          <ellipse cx="140" cy="300" rx="38" ry="9" fill="none" stroke="#2f2f36" stroke-width="6"/>
+          <rect x="185" y="298" width="30" height="148" rx="10" fill="#141418" stroke="rgba(255,255,255,.06)"/>
+          <circle cx="200" cy="332" r="7" fill="#2b2b31"/><rect x="185" y="398" width="30" height="48" rx="10" fill="#202025"/>
+          <g fill="url(#seat)" stroke="rgba(255,255,255,.07)">
+            <rect x="106" y="326" width="68" height="70" rx="16"/><rect x="102" y="394" width="76" height="30" rx="12"/><rect x="122" y="424" width="36" height="12" rx="5"/>
+            <rect x="226" y="326" width="68" height="70" rx="16"/><rect x="222" y="394" width="76" height="30" rx="12"/><rect x="242" y="424" width="36" height="12" rx="5"/>
+            <rect x="96" y="492" width="208" height="70" rx="18"/><rect x="92" y="560" width="216" height="34" rx="14"/>
+            <rect x="114" y="594" width="32" height="11" rx="5"/><rect x="184" y="594" width="32" height="11" rx="5"/><rect x="254" y="594" width="32" height="11" rx="5"/>
+          </g>
+          <path d="M124,336V386M156,336V386M244,336V386M276,336V386M165,502V552M235,502V552" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/>
+          <path d="M96,642H304C316,642 322,652 318,664C260,676 140,676 82,664C78,652 84,642 96,642Z" fill="url(#glass)"/>
+          <g id="zl"></g>
+        </svg>
+      </div>
+      <div class="sfoot"><span class="mute">Tap a marker to light that zone. Tap again to remove it.</span><span class="readout"><span class="mute" id="rc"></span><strong id="rt"></strong></span></div>
+    </div>
+
+<style>
+.panel{background:var(--p1);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,2.2vw,28px);display:flex;flex-direction:column;gap:20px}
+@media(min-width:921px){.panel{position:sticky;top:92px}}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.ph h2{font-size:17px}
+.chips{display:grid;gap:10px}
+.chip{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 16px;text-align:left;background:var(--p2);border:1px solid var(--line);border-radius:16px;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.chip:hover{border-color:rgba(255,255,255,.3)}.chip.on{border-color:rgba(255,255,255,.55);background:#1e1e23}
+.sw{height:6px;border-radius:3px;border:1px dashed rgba(255,255,255,.45)}
+.chip.on .sw{border:0;background:var(--rb) 0 0/200% 100%;animation:flow 3s linear infinite;box-shadow:0 0 12px rgba(190,120,255,.55)}
+.cn b{display:block;font-weight:600}.cn small{display:block;color:var(--mute);font-size:13.5px;line-height:1.4}
+.cp{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.lines{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lines li{display:flex;justify-content:space-between;gap:16px}.lines li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.lines .empty{color:var(--mute)}.lines .save span{color:var(--mute)}
+.total{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding-top:16px;border-top:1px solid var(--line)}
+.total strong{font:400 clamp(28px,3vw,36px)/1 Michroma,sans-serif;white-space:nowrap}
+.hint{margin:-8px 0 0;font-size:14px;color:var(--mute);min-height:1.4em}
+.row2{display:flex;gap:10px;flex-wrap:wrap}.row2 .btn{flex:1 1 140px}
+.small{font-size:13px;color:var(--mute);margin:0;text-align:center}
+</style>
+    <aside class="panel" aria-label="Lighting zones and quote">
+      <div class="ph"><h2>Lighting zones</h2><span class="mute" id="count"></span></div>
+      <div class="chips" id="chips"></div>
+      <div class="row2"><button class="btn" id="all" type="button">Light every zone</button><button class="btn" id="clear" type="button">Clear</button></div>
+      <div class="ph"><h2>Your quote</h2></div>
+      <ul class="lines" id="lines"></ul>
+      <div class="total" aria-live="polite"><span class="mute">Estimated total</span><strong id="total">$0</strong></div>
+      <p class="hint" id="hint"></p>
+      <button class="btn pri" id="get" type="button" disabled>Get my quote</button>
+      <p class="small">Sample prices. Estimate before tax.</p>
+    </aside>
+  </div>
+</div></section>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal[hidden]{display:none}
+.sheet{position:relative;width:min(480px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--p1);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:clamp(22px,4vw,32px)}
+.sheet h3{font-size:22px;padding-right:40px}.sheet p{margin:8px 0 0}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+.sheet form{display:flex;flex-direction:column;gap:16px}
+.sheet label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.sheet input{font:16px Manrope,sans-serif;color:var(--ink);background:var(--p2);border:1px solid rgba(255,255,255,.16);border-radius:12px;min-height:48px;padding:0 14px}
+.sheet input:focus{border-color:#fff;outline:none}
+.err{color:#ff8a8a;font-size:14px;margin:0}
+.qmeta{display:grid;gap:2px;margin:16px 0 18px;color:var(--mute);font-size:14.5px}.qmeta b{color:var(--ink);font-weight:600}
+.qcard .total{margin-top:14px}
+.qcard .row2{margin-top:20px}
+.cmsg{min-height:1.4em;font-size:14px;color:var(--mute);margin:10px 0 0}
+</style>
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <button class="x" id="close" type="button" aria-label="Close">&times;</button>
+    <form id="form" novalidate>
+      <div><h3 id="mt">Almost there</h3><p class="mute">Tell us who the quote is for and what you drive.</p></div>
+      <label>Name<input id="fn" autocomplete="name"></label>
+      <label>Phone or email<input id="fc" autocomplete="email"></label>
+      <label>Vehicle (year, make, model)<input id="fv" placeholder="e.g. 2023 Honda Accord"></label>
+      <p class="err" id="err" hidden>Please fill in all three fields.</p>
+      <button class="btn pri" type="submit">Generate my quote</button>
+    </form>
+    <div class="qcard" id="result" hidden>
+      <h3>Your quote</h3>
+      <div class="qmeta"><span>Quote <b id="rref"></b> &middot; <span id="rdate"></span></span><span>For <b id="rfor"></b></span><span>Vehicle <b id="rcar"></b></span></div>
+      <ul class="lines" id="rlines"></ul>
+      <div class="total"><span class="mute">Estimated total, before tax</span><strong id="rtotal"></strong></div>
+      <p class="mute" style="font-size:14px">Copy this quote and bring it in, or send it to us to book your install.</p>
+      <div class="row2"><button class="btn pri" id="copy" type="button">Copy quote</button><button class="btn" id="done" type="button">Done</button></div>
+      <p class="cmsg" id="cmsg" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<style>
+.foot-b{border-top:1px solid var(--line);padding:32px max(5vw,18px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;font-size:14px}
+</style>
+<footer class="foot-b"><a class="logo" href="#top"><i></i>Elite Customs</a><span class="mute">Custom car interiors &amp; ambient lighting &middot; &copy; 2026 Elite Customs</span></footer>
+
+<script>
+{
+/* Zones and prices: edit here. Paths are drawn in the cabin's coordinates. */
+const ZONES=[
+  {id:'dash',name:'Dashboard',note:'Full-width strip across the dash',price:180,dir:'H',paths:['M94,270C150,283 250,283 306,270'],marks:[[200,279]],labels:[[200,215,'middle','Dashboard']]},
+  {id:'fl',name:'Driver front door',note:'Strip along the driver door panel',price:120,dir:'V',paths:['M84,262C80,320 80,380 84,432'],marks:[[81,347]],labels:[[30,353,'end','Driver']]},
+  {id:'fr',name:'Passenger front door',note:'Strip along the passenger door panel',price:120,dir:'V',paths:['M316,262C320,320 320,380 316,432'],marks:[[319,347]],labels:[[370,353,'start','Passenger']]},
+  {id:'rear',name:'Rear cabin',note:'Strips on both rear door panels',price:200,dir:'V',paths:['M84,452C80,500 80,560 86,612','M316,452C320,500 320,560 314,612'],marks:[[81,532],[319,532]],labels:[[30,538,'end','Rear'],[370,538,'start','Rear']]}
+];
+const MODULE={name:'RGB control module & app',price:95};
+const BUNDLE=0.10;
+
+const $=s=>document.querySelector(s);
+const fmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const money=n=>fmt.format(n);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sel=new Set();
+try{JSON.parse(localStorage.getItem('ec-zones')||'[]').forEach(id=>{if(ZONES.some(z=>z.id===id))sel.add(id)})}catch(e){}
+
+const zl=$('#zl'),chips=$('#chips');
+zl.innerHTML=ZONES.map(z=>`<g class="zone" data-id="${z.id}" tabindex="0" role="button" aria-pressed="false" aria-label="${z.name}, ${money(z.price)}">`+
+  z.paths.map(d=>`<path class="hit" d="${d}"/><path class="idle" d="${d}"/><path class="halo" d="${d}" stroke="url(#rb${z.dir})" filter="url(#soft)" clip-path="url(#cab)"/><path class="glow" d="${d}" stroke="url(#rb${z.dir})" filter="url(#glow)" clip-path="url(#cab)"/><path class="core" d="${d}" stroke="url(#rb${z.dir})" pathLength="1"/><path class="shine" d="${d}" pathLength="1"/>`).join('')+
+  z.marks.map(([x,y])=>`<g class="mark" transform="translate(${x} ${y})"><circle r="10"/><path d="M-4,0H4M0,-4V4"/></g>`).join('')+
+  z.labels.map(([x,y,a,t])=>`<text class="lbl" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`).join('')+
+  `</g>`).join('');
+chips.innerHTML=ZONES.map(z=>`<button type="button" class="chip" data-id="${z.id}" aria-pressed="false"><span class="sw"></span><span class="cn"><b>${z.name}</b><small>${z.note}</small></span><span class="cp">${money(z.price)}</span></button>`).join('');
+$('#from').textContent=money(Math.min(...ZONES.map(z=>z.price)));
+
+function quote(){
+  const items=ZONES.filter(z=>sel.has(z.id));
+  const sub=items.reduce((a,z)=>a+z.price,0);
+  const disc=items.length===ZONES.length?Math.round(sub*BUNDLE):0;
+  const mod=items.length?MODULE.price:0;
+  const lines=items.map(z=>[z.name,money(z.price),'']);
+  if(items.length)lines.push([MODULE.name,money(mod),'']);
+  if(disc)lines.push([`Full-cabin bundle, ${BUNDLE*100}% off strips`,'−'+money(disc),'save']);
+  return {n:items.length,lines,total:sub+mod-disc};
+}
+const li=l=>l.map(([a,b,c])=>`<li class="${c}"><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('');
+function render(){
+  for(const g of zl.querySelectorAll('.zone')){const on=sel.has(g.dataset.id);g.classList.toggle('on',on);g.setAttribute('aria-pressed',on)}
+  for(const b of chips.querySelectorAll('.chip')){const on=sel.has(b.dataset.id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
+  const q=quote();
+  $('#lines').innerHTML=q.n?li(q.lines):'<li class="empty">No zones yet. Tap the dash, a front door or the rear to start.</li>';
+  $('#total').textContent=$('#rt').textContent=money(q.total);
+  $('#count').textContent=`${q.n} of ${ZONES.length} lit`;
+  $('#rc').textContent=`${q.n} of ${ZONES.length} zones`;
+  $('#hint').textContent=!q.n?'':q.n<ZONES.length?`Light all ${ZONES.length} zones to save ${BUNDLE*100}% on the strips.`:'Full-cabin bundle applied.';
+  $('#get').disabled=!q.n;
+  try{localStorage.setItem('ec-zones',JSON.stringify([...sel]))}catch(e){}
+}
+function toggle(id){sel.has(id)?sel.delete(id):sel.add(id);render()}
+zl.addEventListener('click',e=>{const g=e.target.closest('.zone');if(g)toggle(g.dataset.id)});
+zl.addEventListener('keydown',e=>{const g=e.target.closest('.zone');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(g.dataset.id)}});
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)toggle(b.dataset.id)});
+$('#all').addEventListener('click',()=>{ZONES.forEach(z=>sel.add(z.id));render()});
+$('#clear').addEventListener('click',()=>{sel.clear();render()});
+
+const modal=$('#modal'),form=$('#form'),result=$('#result');
+let lastFocus=null,quoteText='';
+function openModal(){lastFocus=document.activeElement;modal.hidden=false;form.hidden=false;result.hidden=true;$('#err').hidden=true;$('#cmsg').textContent='';setTimeout(()=>$('#fn').focus(),40)}
+function closeModal(){modal.hidden=true;if(lastFocus)lastFocus.focus()}
+$('#get').addEventListener('click',openModal);
+$('#close').addEventListener('click',closeModal);
+$('#done').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal()});
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#fn').value.trim(),contact=$('#fc').value.trim(),car=$('#fv').value.trim();
+  if(!name||!contact||!car){$('#err').hidden=false;return}
+  const q=quote(),d=new Date(),p=n=>String(n).padStart(2,'0');
+  const ref=`EC-${String(d.getFullYear()).slice(2)}${p(d.getMonth()+1)}${p(d.getDate())}-${Math.floor(100+Math.random()*900)}`;
+  const date=d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  $('#rref').textContent=ref;$('#rdate').textContent=date;
+  $('#rfor').textContent=`${name} (${contact})`;$('#rcar').textContent=car;
+  $('#rlines').innerHTML=li(q.lines);$('#rtotal').textContent=money(q.total);
+  quoteText=['Elite Customs: ambient lighting quote',`Quote ${ref}, ${date}`,`For: ${name} (${contact})`,`Vehicle: ${car}`,'',...q.lines.map(([a,b])=>`${a}: ${b}`),'',`Estimated total, before tax: ${money(q.total)}`].join('\n');
+  $('#err').hidden=true;form.hidden=true;result.hidden=false;$('#copy').focus();
+});
+$('#copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(quoteText);$('#cmsg').textContent='Quote copied.'}
+  catch(err){$('#cmsg').textContent='Copying is blocked here. Select the quote above and copy it by hand.'}
+});
+
+const homeV=$('#home-view'),ambV=$('#ambient-lighting');
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const amb=h==='ambient-lighting';
+  homeV.hidden=amb;ambV.hidden=!amb;
+  document.querySelectorAll('.nav nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h&&!a.classList.contains('btn')));
+  if(amb){window.scrollTo(0,0);return}
+  const t=h&&document.getElementById(h);
+  if(t)requestAnimationFrame(()=>t.scrollIntoView());else window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('animateTransform').forEach(a=>a.remove());
+render();route();
+}
+</script>
+</body>
+</html>
